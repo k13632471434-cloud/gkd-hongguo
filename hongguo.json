@@ -1,0 +1,64 @@
+{
+  "id": 73612705,
+  "name": "红果短剧自动上滑",
+  "version": 1,
+  "author": "k13632471434-cloud",
+  "apps": [
+    {
+      "id": "com.phoenix.read",
+      "name": "红果免费短剧",
+      "groups": [
+        {
+          "key": 36127,
+          "name": "播放广告-倒计时结束后上滑",
+          "enable": true,
+          "actionCd": 3500,
+          "rules": [
+            {
+              "key": 1,
+              "name": "按文字上滑",
+              "matches": "[text=\"上滑继续观看短剧\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text*=\"秒后可继续上滑\" || desc*=\"秒后可继续上滑\"][visibleToUser=true]"
+              ],
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth * 0.5",
+                  "y": "screenHeight * 0.65"
+                },
+                "end": {
+                  "x": "screenWidth * 0.5",
+                  "y": "screenHeight * 0.28"
+                },
+                "duration": 240
+              }
+            },
+            {
+              "key": 2,
+              "name": "按无障碍描述上滑",
+              "matches": "[desc=\"上滑继续观看短剧\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text*=\"秒后可继续上滑\" || desc*=\"秒后可继续上滑\"][visibleToUser=true]",
+                "[text=\"上滑继续观看短剧\"][visibleToUser=true]"
+              ],
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth * 0.5",
+                  "y": "screenHeight * 0.65"
+                },
+                "end": {
+                  "x": "screenWidth * 0.5",
+                  "y": "screenHeight * 0.28"
+                },
+                "duration": 240
+              },
+              "actionCdKey": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updateUrl": "https://raw.githubusercontent.com/k13632471434-cloud/gkd-hongguo/main/hongguo.json",
+  "supportUri": "https://github.com/k13632471434-cloud/gkd-hongguo"
+}
